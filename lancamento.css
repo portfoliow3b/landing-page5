@@ -1,0 +1,31 @@
+/* hero editorial: nome gigante atrás da câmera */
+.hero{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;justify-items:center;padding:5rem 5vw 2.5rem;overflow:hidden}
+.hero picture{position:relative;z-index:1;align-self:center}
+.hero img{width:min(90vw,1152px,96svh)}
+.hero h1{position:absolute;top:11svh;left:0;right:0;text-align:center;font-size:min(29vw,46svh);line-height:.9}
+.hero-texto{width:100%;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem;padding:0;position:static}
+.hero-texto p{font:300 clamp(1.4rem,2.2vw,2rem)/1.25 var(--serif);max-width:26ch}
+.botao{position:relative;z-index:2;display:inline-block;background:var(--texto);color:var(--fundo);padding:1rem 1.75rem;border-radius:4px;transition:translate .2s cubic-bezier(.23,1,.32,1),transform .12s cubic-bezier(.23,1,.32,1),background-color .15s ease}
+.botao:active{transform:scale(.97)}
+@media(hover:hover){.botao:hover{background:#000}}
+.js .hero .botao{animation:surgir .5s var(--sai) .28s backwards}
+
+/* óptica: a imagem sangra no topo e na esquerda, onde o arquivo já termina */
+.optica{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:3vw;border-top:1px solid var(--borda)}
+.optica>img{width:100%;max-width:1152px;align-self:start}
+.optica>div{display:grid;gap:2rem;padding:4rem 5vw 4rem 0}
+.optica dl{display:grid;gap:1.5rem}
+.optica dl div{border-bottom:1px solid var(--borda);padding-bottom:1rem}
+.optica dt{font-size:.85rem;color:var(--texto)}
+.optica dd{font:300 clamp(3rem,6vw,6rem)/1 var(--serif);white-space:nowrap}
+.optica b{font-weight:300;font-size:1.6em;font-variant-numeric:tabular-nums lining-nums}
+.js .optica>img{clip-path:inset(0);transition:clip-path .9s var(--move)}
+.js .optica:not(.visto)>img{clip-path:inset(0 100% 0 0)}
+
+@media(max-width:700px){
+.hero{padding:6rem 5vw 3rem;grid-template-rows:auto auto}
+.hero img{width:min(100%,430px);margin:0 auto}
+.hero h1{top:5.5rem;font-size:29vw}
+.optica{grid-template-columns:minmax(0,1fr)}
+.optica>div{padding:0 5vw 4rem}
+}

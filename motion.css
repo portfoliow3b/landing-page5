@@ -1,0 +1,53 @@
+:root{--sai:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1)}
+.link,.marca{transition:transform .12s var(--sai),background-size .2s ease}
+.link:active,.marca:active,nav a:active{transform:scale(.97)}
+nav a[aria-current=true]{background-size:100% 1px}
+@media(hover:hover){.passos button:hover{background-size:100% 3px}}
+
+/* hero: imagem, nome, texto e chamada em sequência */
+.js .hero{overflow:hidden}
+.js .hero-texto{animation:none}
+.js .hero img{animation:chegar .9s var(--sai) both}
+.js .hero h1{animation:mascara .7s var(--sai) 80ms both}
+.js .hero p{animation:surgir .5s var(--sai) .2s both}
+.js .hero .link{animation:surgir .5s var(--sai) .28s both}
+@keyframes chegar{from{opacity:0;transform:translateX(-5%) scale(.97)}}
+@keyframes mascara{from{clip-path:inset(0 0 100% 0);transform:translateY(.35em)}to{clip-path:inset(-10% 0 -15% 0)}}
+@keyframes surgir{from{opacity:0;transform:translateY(12px)}}
+
+/* revelações: cada seção com seu gesto */
+.js [data-ver] :is(.ano,.sobre img){transition:clip-path .9s var(--move),opacity .6s ease}
+.js .sobre img{transition:opacity .7s ease,transform .9s var(--sai)}
+.js .sobre:not(.visto) img{opacity:0;transform:translateX(6%)}
+.js .historia:not(.visto) .ano{clip-path:inset(100% 0 0 0)}
+.js .historia .ano{clip-path:inset(0);border:0;position:relative}
+.js .historia .ano::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--borda);transform-origin:left;transition:transform .9s var(--move) .3s}
+.js .historia:not(.visto) .ano::after{transform:scaleX(0)}
+.js .historia :is(h2,p:not(.ano),img),.js .detalhe :is(img,figcaption>*),.js .fim :is(img,h2 span,.link){transition:opacity .6s ease,transform .8s var(--sai),clip-path 1s var(--move)}
+.js .historia p:not(.ano){transition-delay:80ms}
+.js .historia:not(.visto) :is(h2,p:not(.ano)){opacity:0;transform:translateY(20px)}
+.js .historia:not(.visto) img{opacity:0;transform:translateY(-32px)}
+.js .detalhe figure:not(.visto) img{opacity:0;transform:scale(.95)}
+.js .detalhe figcaption p{transition-delay:90ms}
+.js .detalhe figure:not(.visto) figcaption>*{opacity:0;transform:translateX(-24px)}
+.js .detalhe .solta:not(.visto){opacity:0}
+.js .fim img{clip-path:inset(0)}
+.js .fim:not(.visto) img{clip-path:inset(0 100% 0 0)}
+.js .fim h2 span{display:block}
+.js .fim h2 span+span{transition-delay:.14s}
+.js .fim .link{transition-delay:.3s}
+.js .fim:not(.visto) :is(h2 span,.link){opacity:0;transform:translateY(24px)}
+
+/* volta: rotação, legenda escalonada e progresso por ângulo */
+.js .vista{transition:opacity .35s ease,transform .45s var(--sai),visibility .35s}
+.js .vista:not(.ativa){transform:translateX(4%) scale(.96)}
+.js .vista.antes{transform:translateX(-4%) scale(.96)}
+.js .vista figcaption>*{transition:opacity .3s ease,transform .4s var(--sai)}
+.js .vista.ativa figcaption p{transition-delay:60ms}
+.js .vista:not(.ativa) figcaption>*{opacity:0;transform:translateY(10px)}
+.js .passos button{position:relative}
+.js .passos button[aria-current=true]{background-image:linear-gradient(var(--secundario),var(--secundario));background-size:100% 1px}
+.passos button[aria-current=true]::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;background:var(--texto);transform-origin:left;transform:scaleX(var(--p,0))}
+.fim .link{justify-self:center}
+.js .nome{z-index:1;pointer-events:none}
+.js .nome{color:var(--texto);top:3svh;font-size:min(14vw,20svh,13rem)}
